@@ -1,0 +1,1080 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<meta name="color-scheme" content="dark"/>
+<meta name="theme-color" content="#070a10"/>
+<title>RETRO VAULT — Catálogo Premium de Jogos Retro</title>
+<style>
+:root{
+  --bg:#070a10;
+  --panel:#0f141d;
+  --panel2:#131a26;
+  --line:rgba(255,255,255,.08);
+  --text:#e9edf5;
+  --muted:#94a0b8;
+  --fav:#ff5c7a;
+  --font-main:"Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;
+  --font-mono:ui-monospace,"Cascadia Mono","SF Mono",Menlo,Consolas,"Courier New",monospace;
+  --radius:16px;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;color:var(--text);font-family:var(--font-main);min-height:100vh;
+  background:
+    radial-gradient(1200px 600px at 82% -10%,rgba(167,139,250,.14),transparent 60%),
+    radial-gradient(1000px 520px at -10% 22%,rgba(91,157,255,.12),transparent 60%),
+    radial-gradient(900px 600px at 50% 115%,rgba(61,220,151,.08),transparent 62%),
+    var(--bg);
+  background-attachment:fixed;
+}
+button{font-family:inherit}
+::selection{background:rgba(167,139,250,.35)}
+:focus-visible{outline:2px solid #a78bfa;outline-offset:2px;border-radius:6px}
+::-webkit-scrollbar{width:10px;height:8px}
+::-webkit-scrollbar-thumb{background:#232b3c;border-radius:99px}
+::-webkit-scrollbar-track{background:transparent}
+
+/* ---------- Cabeçalho ---------- */
+.top{
+  position:sticky;top:0;z-index:30;
+  background:rgba(7,10,16,.78);
+  -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--line);
+}
+.top-in{max-width:1180px;margin:0 auto;padding:13px 20px;display:flex;align-items:center;gap:14px}
+.logo{width:42px;height:42px;flex:none}
+.brand{min-width:0}
+.brand h1{
+  margin:0;font-size:18px;font-weight:800;letter-spacing:.18em;
+  background:linear-gradient(90deg,#c9b8ff,#8fb7ff 45%,#7be3b8);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.brand p{margin:3px 0 0;font-size:12px;color:var(--muted);letter-spacing:.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tag{
+  margin-left:auto;flex:none;display:flex;align-items:center;gap:8px;
+  font:500 11px var(--font-mono);letter-spacing:.06em;color:var(--muted);
+  border:1px solid var(--line);border-radius:999px;padding:7px 13px;background:rgba(255,255,255,.03);
+}
+.pulse{width:8px;height:8px;border-radius:50%;background:#3ddc97;box-shadow:0 0 10px #3ddc97;animation:pulse 2.4s infinite}
+@keyframes pulse{50%{opacity:.35}}
+@media(max-width:620px){.tag{display:none}.brand p{font-size:11px}}
+
+/* ---------- Estrutura ---------- */
+.wrap{max-width:1180px;margin:0 auto;padding:26px 20px 8px}
+footer{border-top:1px solid var(--line);margin-top:44px}
+footer .in{max-width:1180px;margin:0 auto;padding:22px 20px 30px;font-size:12.5px;color:var(--muted);line-height:1.8}
+kbd{font-family:var(--font-mono);font-size:11px;background:rgba(255,255,255,.08);border:1px solid var(--line);border-bottom-width:2px;border-radius:6px;padding:1px 6px;color:var(--text)}
+
+/* ---------- Barra de pesquisa ---------- */
+.toolbar{display:flex;flex-direction:column;gap:13px;margin-bottom:16px}
+.search{
+  display:flex;align-items:center;gap:11px;
+  background:var(--panel);border:1px solid var(--line);border-radius:14px;
+  padding:12px 15px;max-width:540px;transition:border-color .2s,box-shadow .2s;
+}
+.search:focus-within{border-color:rgba(167,139,250,.55);box-shadow:0 0 0 3px rgba(167,139,250,.14)}
+.search svg{width:18px;height:18px;color:var(--muted);flex:none}
+.search input{
+  flex:1;min-width:0;background:none;border:none;outline:none;
+  color:var(--text);font-size:15px;font-family:inherit;
+}
+.search input::placeholder{color:#6d778c}
+.search input::-webkit-search-cancel-button{-webkit-appearance:none}
+
+/* ---------- Filtros ---------- */
+.chips{display:flex;gap:9px;overflow-x:auto;padding:2px 2px 6px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{
+  display:inline-flex;align-items:center;gap:7px;white-space:nowrap;
+  border:1px solid var(--line);background:var(--panel);color:var(--muted);
+  border-radius:999px;padding:8px 15px;font-size:13px;font-weight:600;
+  cursor:pointer;user-select:none;touch-action:manipulation;
+  transition:border-color .2s,color .2s,background .2s,transform .15s;
+}
+.chip:hover{border-color:rgba(255,255,255,.25);color:var(--text)}
+.chip:active{transform:scale(.97)}
+.chip .cnt{font:600 11px var(--font-mono);opacity:.75}
+.chip svg{width:13px;height:13px;color:inherit}
+.chip svg path{fill:none;stroke:currentColor;stroke-width:2}
+.chip[data-consola="todos"].active{border-color:rgba(233,237,245,.55);color:#fff;background:rgba(233,237,245,.1)}
+.chip[data-consola="SNES"].active{border-color:rgba(167,139,250,.7);color:#cdb9ff;background:rgba(167,139,250,.13)}
+.chip[data-consola="PlayStation"].active{border-color:rgba(91,157,255,.7);color:#a9caff;background:rgba(91,157,255,.13)}
+.chip[data-consola="Mega Drive"].active{border-color:rgba(255,179,71,.7);color:#ffd49c;background:rgba(255,179,71,.13)}
+.chip[data-consola="GBA"].active{border-color:rgba(61,220,151,.7);color:#9ff0cf;background:rgba(61,220,151,.13)}
+.chip.c-fav.active{border-color:rgba(255,92,122,.7);color:#ffa3b5;background:rgba(255,92,122,.13)}
+.chip.c-fav.active svg path{fill:currentColor}
+
+/* ---------- Indicadores de quantidade ---------- */
+.stats{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin:2px 0 18px}
+.pill{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:9px 15px;border-radius:999px;font-size:13px;color:var(--muted);
+  background:rgba(255,255,255,.04);border:1px solid var(--line);
+}
+.pill b{color:var(--text);font-family:var(--font-mono);font-weight:700}
+.favpill svg{width:14px;height:14px;color:var(--fav)}
+.favpill svg path{fill:currentColor;stroke:none}
+
+/* ---------- Grelha de cartões ---------- */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:18px}
+@media(max-width:560px){.grid{grid-template-columns:repeat(auto-fill,minmax(152px,1fr));gap:12px}}
+.card{
+  display:flex;flex-direction:column;cursor:pointer;user-select:none;touch-action:manipulation;
+  background:linear-gradient(180deg,var(--panel2),var(--panel));
+  border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;
+  transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease;
+}
+.card:hover{
+  transform:translateY(-4px);
+  border-color:rgba(255,255,255,.22);
+  box-shadow:0 18px 40px -18px rgba(0,0,0,.85),inset 0 0 0 1px rgba(255,255,255,.04);
+}
+.cover{position:relative;aspect-ratio:3/4;overflow:hidden;background:#0a0d14}
+.cover svg{width:100%;height:100%;display:block;transform-origin:center;transition:transform .5s ease}
+.card:hover .cover svg{transform:scale(1.05)}
+.cover::after{
+  content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .3s;
+  background:linear-gradient(118deg,rgba(255,255,255,.16),transparent 32%);
+}
+.card:hover .cover::after{opacity:1}
+.heart{
+  position:absolute;top:10px;right:10px;z-index:2;width:36px;height:36px;border-radius:50%;
+  display:grid;place-items:center;cursor:pointer;color:#e6ebf4;
+  background:rgba(8,10,16,.52);border:1px solid rgba(255,255,255,.24);
+  -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);
+  transition:transform .2s,background .2s,color .2s,border-color .2s;touch-action:manipulation;
+}
+.heart svg{width:17px;height:17px}
+.heart path{fill:none;stroke:currentColor;stroke-width:2}
+.heart:hover{transform:scale(1.1)}
+.heart.on{color:var(--fav);border-color:rgba(255,92,122,.55);background:rgba(255,92,122,.16)}
+.heart.on path{fill:currentColor}
+.heart.pop{animation:pop .38s ease}
+@keyframes pop{40%{transform:scale(1.32)}}
+.badge{
+  position:absolute;left:10px;bottom:10px;z-index:2;
+  display:inline-flex;align-items:center;gap:7px;
+  font:600 10.5px var(--font-mono);letter-spacing:.1em;color:var(--c,#fff);
+  background:rgba(7,10,16,.72);border:1px solid rgba(255,255,255,.16);
+  padding:6px 10px;border-radius:8px;-webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px);
+}
+.badge i{width:7px;height:7px;border-radius:50%;background:var(--c,#fff);box-shadow:0 0 8px var(--c,#fff)}
+.card-info{padding:13px 14px 15px;display:flex;flex-direction:column;gap:6px}
+.card-info h3{margin:0;font-size:15px;line-height:1.35;font-weight:700}
+.card-meta{font-size:12px;color:var(--muted);display:flex;align-items:center;gap:8px}
+.card-meta .sep{width:3px;height:3px;border-radius:50%;background:var(--muted);opacity:.6;flex:none}
+.card-foot{display:flex;justify-content:space-between;align-items:center;margin-top:3px}
+.stars{color:#ffc94d;font-size:12.5px;letter-spacing:2px}
+.stars .dim{color:rgba(255,255,255,.16)}
+.nota{font:600 12px var(--font-mono);color:var(--muted)}
+
+/* ---------- Estado vazio ---------- */
+.empty{
+  display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center;
+  padding:64px 24px;border:1px dashed rgba(255,255,255,.16);border-radius:20px;background:rgba(255,255,255,.02);
+}
+.empty svg{width:46px;height:46px;color:var(--muted);opacity:.65}
+.empty h3{margin:8px 0 0;font-size:18px}
+.empty p{margin:0;color:var(--muted);font-size:14px;max-width:400px;line-height:1.6}
+.btn-clear{
+  margin-top:14px;padding:11px 20px;border-radius:12px;cursor:pointer;font-weight:600;font-size:14px;
+  border:1px solid rgba(167,139,250,.5);background:rgba(167,139,250,.12);color:#cbbcff;
+  transition:background .2s,transform .15s;touch-action:manipulation;
+}
+.btn-clear:hover{background:rgba(167,139,250,.22)}
+.btn-clear:active{transform:scale(.97)}
+
+/* ---------- Modal de detalhes ---------- */
+.backdrop{
+  position:fixed;inset:0;z-index:50;padding:18px;
+  display:grid;place-items:center;
+  background:rgba(4,6,10,.72);
+  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+  opacity:0;visibility:hidden;transition:opacity .25s ease,visibility .25s;
+}
+.backdrop.open{opacity:1;visibility:visible}
+.modal{
+  position:relative;width:min(880px,100%);height:min(84vh,760px);
+  background:#0c1120;border:1px solid rgba(255,255,255,.13);border-radius:22px;overflow:hidden;
+  display:grid;grid-template-columns:320px 1fr;
+  transform:translateY(16px) scale(.985);transition:transform .3s ease;
+}
+.backdrop.open .modal{transform:none}
+.m-art{position:relative;background:#05070c}
+.m-art svg{position:absolute;inset:0;width:100%;height:100%}
+.m-info{padding:30px 32px;overflow-y:auto}
+.m-close{
+  position:absolute;top:14px;right:14px;z-index:6;width:38px;height:38px;border-radius:50%;
+  display:grid;place-items:center;cursor:pointer;color:var(--text);
+  background:rgba(8,10,16,.55);border:1px solid rgba(255,255,255,.26);
+  -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
+  transition:transform .25s,background .2s;touch-action:manipulation;
+}
+.m-close:hover{background:rgba(8,10,16,.85);transform:rotate(90deg)}
+.m-close svg{width:15px;height:15px}
+.m-badges{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.badge-lg{
+  display:inline-flex;align-items:center;gap:8px;padding:7px 13px;border-radius:999px;
+  font:600 12px var(--font-mono);letter-spacing:.05em;color:var(--c,#fff);
+  background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.13);
+}
+.badge-lg i{width:8px;height:8px;border-radius:50%;background:var(--c,#fff);box-shadow:0 0 10px var(--c,#fff)}
+.badge-lg.neutral{color:var(--muted)}
+.modal h2{margin:0 0 10px;font-size:26px;line-height:1.25}
+.m-rating{display:flex;align-items:center;gap:12px;margin-bottom:16px}
+.m-rating .stars{font-size:15px}
+.m-rating .nota{font-size:13px}
+.m-desc{margin:0 0 6px;color:#c3cbdb;font-size:14.5px;line-height:1.75}
+.m-meta{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:18px 0}
+.m-meta>div{background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:12px;padding:10px 13px}
+.m-meta dt{font:600 10.5px var(--font-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+.m-meta dd{margin:0;font-size:14px;font-weight:600}
+.fav-btn{
+  margin-top:4px;width:100%;display:flex;align-items:center;justify-content:center;gap:10px;
+  padding:13px;border-radius:14px;cursor:pointer;font-size:14.5px;font-weight:700;
+  border:1px solid rgba(255,92,122,.5);background:rgba(255,92,122,.12);color:#ffa3b5;
+  transition:background .2s,color .2s,transform .15s,border-color .2s;touch-action:manipulation;
+}
+.fav-btn svg{width:17px;height:17px}
+.fav-btn path{fill:none;stroke:currentColor;stroke-width:2}
+.fav-btn:hover{transform:translateY(-1px)}
+.fav-btn:active{transform:scale(.98)}
+.fav-btn.on{background:linear-gradient(135deg,#ff5c7a,#ff8a5c);color:#fff;border-color:transparent}
+.fav-btn.on path{fill:currentColor;stroke:none}
+.m-note{margin:14px 0 0;font-size:11.5px;color:var(--muted);font-style:italic;line-height:1.65}
+@media(max-width:719px){
+  .modal{display:flex;flex-direction:column;width:min(560px,100%);height:auto;max-height:92vh;max-height:92dvh;overflow-y:auto;border-radius:20px}
+  .m-art{height:212px;flex:none}
+  .m-info{padding:20px 20px 26px;overflow:visible}
+  .modal h2{font-size:22px}
+  .m-meta{grid-template-columns:1fr 1fr}
+}
+@media(max-width:420px){.m-meta{grid-template-columns:1fr}}
+
+/* ---------- Toast ---------- */
+.toast{
+  position:fixed;left:50%;bottom:26px;z-index:60;
+  transform:translate(-50%,16px);opacity:0;pointer-events:none;
+  display:flex;align-items:center;gap:9px;
+  background:#161c2a;border:1px solid rgba(255,255,255,.16);color:var(--text);
+  padding:11px 19px;border-radius:999px;font-size:14px;font-weight:600;
+  box-shadow:0 14px 34px rgba(0,0,0,.55);transition:opacity .3s,transform .3s;
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.toast svg{width:15px;height:15px}
+.toast svg path{fill:var(--fav);stroke:none}
+
+body.no-scroll{overflow:hidden}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+}
+</style>
+</head>
+<body>
+
+<!-- Definições SVG partilhadas (scanlines + vinheta para todas as capas) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <pattern id="fx-scan" width="4" height="4" patternUnits="userSpaceOnUse">
+      <rect width="4" height="1.6" fill="rgba(3,5,10,0.18)"/>
+    </pattern>
+    <radialGradient id="fx-vig" cx="50%" cy="42%" r="75%">
+      <stop offset="52%" stop-color="rgba(0,0,0,0)"/>
+      <stop offset="100%" stop-color="rgba(0,0,0,0.5)"/>
+    </radialGradient>
+  </defs>
+</svg>
+
+<header class="top">
+  <div class="top-in">
+    <svg class="logo" viewBox="0 0 48 48" aria-hidden="true" focusable="false">
+      <defs>
+        <linearGradient id="lgrad" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#a78bfa"/><stop offset=".5" stop-color="#5b9dff"/><stop offset="1" stop-color="#3ddc97"/>
+        </linearGradient>
+      </defs>
+      <rect x="4" y="4" width="40" height="40" rx="11" fill="rgba(255,255,255,.03)" stroke="url(#lgrad)" stroke-width="2.5"/>
+      <circle cx="24" cy="24" r="12.5" fill="none" stroke="url(#lgrad)" stroke-width="2.5"/>
+      <circle cx="24" cy="21" r="4.2" fill="url(#lgrad)"/>
+      <path d="M22.2 24.6 L21.3 32 h5.4 L25.8 24.6 Z" fill="url(#lgrad)"/>
+    </svg>
+    <div class="brand">
+      <h1>RETRO VAULT</h1>
+      <p>Catálogo premium de jogos retro · no telemóvel e no computador</p>
+    </div>
+    <span class="tag"><span class="pulse"></span>Protótipo local · offline</span>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="toolbar" aria-label="Pesquisa e filtros">
+    <label class="search" for="q">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false">
+        <circle cx="11" cy="11" r="7"/><line x1="16.5" y1="16.5" x2="21" y2="21"/>
+      </svg>
+      <input id="q" type="search" placeholder="Pesquisar pelo nome do jogo…" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Pesquisar jogos pelo nome"/>
+    </label>
+    <div class="chips" id="chips" role="group" aria-label="Filtrar por consola"></div>
+  </section>
+
+  <div class="stats">
+    <span class="pill" id="stat-count" aria-live="polite"></span>
+    <span class="pill favpill" id="stat-favs"></span>
+  </div>
+
+  <div class="grid" id="grid"></div>
+
+  <div class="empty" id="empty" hidden>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true" focusable="false">
+      <circle cx="11" cy="11" r="7"/><line x1="16.5" y1="16.5" x2="21" y2="21"/><line x1="8" y1="11" x2="14" y2="11"/>
+    </svg>
+    <h3 id="empty-title">Nenhum jogo encontrado</h3>
+    <p id="empty-text"></p>
+    <button type="button" class="btn-clear" id="btn-clear">Limpar pesquisa e filtros</button>
+  </div>
+</main>
+
+<footer>
+  <div class="in">
+    <strong>RETRO VAULT</strong> é um protótipo de demonstração, privado e offline. Todos os jogos, estúdios, notas e
+    descrições são totalmente fictícios, criados para efeitos de demonstração. Sem APIs externas, sem imagens de
+    terceiros, sem recolha de dados e sem compras — os favoritos ficam guardados apenas neste dispositivo, em
+    armazenamento local. Atalho: prime <kbd>/</kbd> para pesquisar.
+  </div>
+</footer>
+
+<div class="backdrop" id="backdrop" aria-hidden="true">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="m-title">
+    <button type="button" class="m-close" id="m-close" aria-label="Fechar detalhes">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true" focusable="false">
+        <line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/>
+      </svg>
+    </button>
+    <div class="m-art" id="m-art"></div>
+    <div class="m-info" id="m-info"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status">
+  <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+  <span id="toast-msg"></span>
+</div>
+
+<script>
+"use strict";
+
+/* ============ Armazenamento seguro (localStorage com fallback em memória) ============ */
+var KEY = "retrovault.favoritos.v1";
+var store = (function(){
+  try{
+    var k = "__rv_test__";
+    localStorage.setItem(k, "1");
+    localStorage.removeItem(k);
+    return localStorage;
+  }catch(e){
+    var m = new Map();
+    return {
+      getItem: function(k){ return m.has(k) ? m.get(k) : null; },
+      setItem: function(k, v){ m.set(k, v); },
+      removeItem: function(k){ m.delete(k); }
+    };
+  }
+})();
+
+/* ============ Metadados das consolas ============ */
+var CONSOLES = {
+  "SNES":        { label: "Super Nintendo",   short: "SNES",        color: "#a78bfa" },
+  "PlayStation": { label: "PlayStation",      short: "PlayStation", color: "#5b9dff" },
+  "Mega Drive":  { label: "Mega Drive",       short: "Mega Drive",  color: "#ffb347" },
+  "GBA":         { label: "Game Boy Advance", short: "GBA",         color: "#3ddc97" }
+};
+
+/* ============ 12 jogos fictícios ============ */
+var GAMES = [
+  {
+    id: "cronos-lendario", titulo: "Cronos Lendário", consola: "SNES", ano: 1994,
+    genero: "RPG de Ação", nota: 4.8, jogadores: "1", duracao: "≈ 35 h", estudio: "Aurora Soft",
+    descricao: "Viaja pelo reino partido de Tempestara e restaura os Quatro Relógios do Tempo antes do regresso do Rei Sem Hora. Combate em tempo real, resolve santuários antigos e recolhe relíquias com poderes únicos. Uma banda sonora memorável acompanha cada passo desta jornada.",
+    art: "rings"
+  },
+  {
+    id: "neon-samurai-x", titulo: "Neon Samurai X", consola: "SNES", ano: 1993,
+    genero: "Ação · Plataformas", nota: 4.5, jogadores: "1", duracao: "≈ 2 h", estudio: "Katana Works",
+    descricao: "Corre pelos telhados de Neo-Kyoto com uma katana de luz e reflexos milimétricos. Cada distrito termina num chefe gigante com padrões implacáveis. Um clássico de ação lateral com estética neon inconfundível.",
+    art: "neon"
+  },
+  {
+    id: "galaxia-prisma", titulo: "Galáxia Prisma", consola: "SNES", ano: 1995,
+    genero: "Shoot 'em Up", nota: 4.3, jogadores: "1–2", duracao: "≈ 3 h", estudio: "Nébula Interactive",
+    descricao: "Pilota a nave Prismarion através de nebulosas em decomposição e absorve as cores dos inimigos para mudar o modo de disparo. Dificuldade exigente, chefes colossais e um recorde local que te desafia a voltar.",
+    art: "cosmos"
+  },
+  {
+    id: "umbra-ecos-da-sombra", titulo: "Umbra: Ecos da Sombra", consola: "PlayStation", ano: 1998,
+    genero: "Terror · Aventura", nota: 4.6, jogadores: "1", duracao: "≈ 8 h", estudio: "Farol Games",
+    descricao: "Explora a mansão Velthorne quase às escuras, com uma vela por companhia. Cada eco que ouvres conta a história de quem nunca saiu. Resolve enigmas, evita o que ronda os corredores e descobre a verdade antes de a luz acabar.",
+    art: "shadow"
+  },
+  {
+    id: "velocidade-ignea", titulo: "Velocidade Ígnea", consola: "PlayStation", ano: 1997,
+    genero: "Corridas", nota: 4.4, jogadores: "1–2", duracao: "≈ 5 h", estudio: "Turbo Bit",
+    descricao: "Circuitos futuristas ao pôr do sol, turbo infinito e curvas que desafiam a física. Escolhe entre doze máquinas fictícias e domina cada pista no modo contrarrelógio, competindo contra os teus próprios fantasmas.",
+    art: "speed"
+  },
+  {
+    id: "lendas-de-aethel", titulo: "Lendas de Aethel", consola: "PlayStation", ano: 1999,
+    genero: "JRPG", nota: 4.9, jogadores: "1", duracao: "≈ 60 h", estudio: "Solaris Studio",
+    descricao: "Uma trupe de seis heróis atravessa o continente de Aethel para impedir a Segunda Ruína. Combate por turnos com fusão de magias, mais de sessenta horas de história e cidades que reagem às tuas decisões.",
+    art: "crest"
+  },
+  {
+    id: "furia-rodada", titulo: "Fúria Rodada", consola: "Mega Drive", ano: 1992,
+    genero: "Beat 'em Up", nota: 4.2, jogadores: "1–2", duracao: "≈ 2 h", estudio: "Tigreforce",
+    descricao: "Quatro lutadores contra o sindicato da Serpente nas ruas de Vila Ferrugem. Pancadaria lateral com cooperação para dois jogadores, golpes especiais devastadores e muito vidro a estilhaçar pelo caminho.",
+    art: "burst"
+  },
+  {
+    id: "cometa-azul", titulo: "Cometa Azul", consola: "Mega Drive", ano: 1994,
+    genero: "Plataformas", nota: 4.7, jogadores: "1", duracao: "≈ 4 h", estudio: "Zephyr Team",
+    descricao: "O cometa Zeph caiu no vale e espalhou fragmentos por dezasseis zonas alucinantes. Corre, salta e usa o impulso de cauda para atingir velocidades absurdas. Um platformer construído em torno da sensação pura de velocidade.",
+    art: "comet"
+  },
+  {
+    id: "robo-assault-2099", titulo: "Robo Assault 2099", consola: "Mega Drive", ano: 1993,
+    genero: "Run and Gun", nota: 4.1, jogadores: "1", duracao: "≈ 3 h", estudio: "Ferro Digital",
+    descricao: "Assume o controlo da unidade R-77 e invade fábricas tomadas por máquinas rebeldes. Armas melhoráveis, veículos transformáveis e chefes do tamanho de arranha-céus. Ação sem pausa do primeiro ao último sector.",
+    art: "grid"
+  },
+  {
+    id: "bosque-encantado", titulo: "Bosque Encantado", consola: "GBA", ano: 2002,
+    genero: "Plataformas", nota: 4.4, jogadores: "1", duracao: "≈ 6 h", estudio: "Raiz Studio",
+    descricao: "Guia a jovem dríade Linha por um bosque que muda ao som da sua flauta. Níveis moldados por melodias, criaturas tímidas e segredos escondidos atrás de cada folha. Perfeito para sessões curtas, difícil de largar.",
+    art: "forest"
+  },
+  {
+    id: "cartas-do-destino", titulo: "Cartas do Destino", consola: "GBA", ano: 2003,
+    genero: "Cartas · RPG", nota: 4.5, jogadores: "1–2", duracao: "≈ 15 h", estudio: "Arcana Soft",
+    descricao: "Coleciona cento e cinquenta cartas fictícias e constrói o baralho perfeito. Enfrenta os Arcontes do Fado em duelos estratégicos sobre tabuleiros que mudam de forma. Inclui torneios para dois jogadores no mesmo ecrã.",
+    art: "cards"
+  },
+  {
+    id: "missao-pixel-esquadrao", titulo: "Missão Pixel: Esquadrão", consola: "GBA", ano: 2001,
+    genero: "Estratégia", nota: 4.6, jogadores: "1", duracao: "≈ 25 h", estudio: "Tática Fina",
+    descricao: "Comanda uma equipa de quatro soldados em vinte e cinco missões táticas por turnos. Terreno em pixels, linhas de visão e planos que nunca sobrevivem ao primeiro contacto. Cada soldado tem especialidade e biografia próprias.",
+    art: "pixel"
+  }
+];
+
+/* ============ Capas abstratas originais em SVG (geradas localmente) ============ */
+var ART = {
+
+  rings: function(g){ return `
+    <defs><linearGradient id="${g}" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1a2150"/><stop offset="1" stop-color="#0a0d26"/>
+    </linearGradient></defs>
+    <rect width="300" height="400" fill="url(#${g})"/>
+    <circle cx="150" cy="168" r="118" fill="none" stroke="#2ec4b6" stroke-opacity=".22" stroke-width="2"/>
+    <circle cx="150" cy="168" r="88" fill="none" stroke="#2ec4b6" stroke-opacity=".38" stroke-width="2"/>
+    <g stroke="#ffd98a" stroke-width="3" stroke-linecap="round" opacity=".75">
+      <line x1="150" y1="96" x2="150" y2="74"/><line x1="222" y1="168" x2="244" y2="168"/>
+      <line x1="78" y1="168" x2="56" y2="168"/><line x1="202" y1="116" x2="218" y2="100"/>
+      <line x1="98" y1="116" x2="82" y2="100"/><line x1="202" y1="220" x2="218" y2="236"/>
+      <line x1="98" y1="220" x2="82" y2="236"/>
+    </g>
+    <circle cx="150" cy="168" r="58" fill="#f4b23e"/>
+    <circle cx="150" cy="168" r="58" fill="none" stroke="#ffe3a3" stroke-width="3"/>
+    <circle cx="150" cy="168" r="46" fill="none" stroke="#ffe3a3" stroke-opacity=".35" stroke-width="2"/>
+    <path d="M0 298 L58 244 L112 298 L168 236 L228 298 L300 252 L300 400 L0 400 Z" fill="#0c1136"/>
+    <path d="M0 322 L72 272 L148 322 L214 266 L300 322 L300 400 L0 400 Z" fill="#101844"/>
+    <rect y="296" width="300" height="3" fill="#2ec4b6" opacity=".5"/>
+    <text x="26" y="66" font-size="42" fill="#ffd98a" opacity=".9" font-family="Georgia, 'Times New Roman', serif">Ω</text>`;
+  },
+
+  neon: function(g){ return `
+    <defs><linearGradient id="${g}" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1c1033"/><stop offset="1" stop-color="#0a0618"/>
+    </linearGradient></defs>
+    <rect width="300" height="400" fill="url(#${g})"/>
+    <g opacity=".5">
+      <path d="M-30 340 L150 -30 L176 -30 L-4 340 Z" fill="#ff3df2"/>
+      <path d="M60 430 L330 60 L352 84 L84 430 Z" fill="#37e2ff" opacity=".8"/>
+    </g>
+    <circle cx="232" cy="66" r="26" fill="#ff3df2" opacity=".9"/>
+    <circle cx="232" cy="66" r="37" fill="none" stroke="#ff3df2" stroke-opacity=".35" stroke-width="2"/>
+    <g stroke-linecap="round">
+      <path d="M62 84 L238 318" stroke="#ff3df2" stroke-width="26" opacity=".18"/>
+      <path d="M62 84 L238 318" stroke="#ff3df2" stroke-width="10"/>
+      <path d="M238 84 L62 318" stroke="#37e2ff" stroke-width="26" opacity=".18"/>
+      <path d="M238 84 L62 318" stroke="#37e2ff" stroke-width="10"/>
+    </g>
+    <g fill="#120a24">
+      <rect x="0" y="300" width="52" height="100"/><rect x="60" y="322" width="44" height="78"/>
+      <rect x="112" y="306" width="58" height="94"/><rect x="178" y="330" width="40" height="70"/>
+      <rect x="226" y="312" width="74" height="88"/>
+    </g>
+    <g fill="#37e2ff" opacity=".5">
+      <rect x="12" y="312" width="6" height="6"/><rect x="28" y="330" width="6" height="6"/>
+      <rect x="70" y="334" width="6" height="6"/><rect x="90" y="348" width="6" height="6"/>
+      <rect x="124" y="318" width="6" height="6"/><rect x="146" y="336" width="6" height="6"/>
+      <rect x="188" y="342" width="6" height="6"/><rect x="240" y="324" width="6" height="6"/>
+      <rect x="262" y="340" width="6" height="6"/>
+    </g>`;
+  },
+
+  cosmos: function(g){ return `
+    <defs><radialGradient id="${g}" cx="50%" cy="35%" r="80%">
+      <stop offset="0" stop-color="#241253"/><stop offset="1" stop-color="#05030f"/>
+    </radialGradient></defs>
+    <rect width="300" height="400" fill="url(#${g})"/>
+    <g fill="#ffffff">
+      <circle cx="40" cy="60" r="1.6" opacity=".9"/><circle cx="80" cy="30" r="1.2" opacity=".6"/>
+      <circle cx="130" cy="70" r="1.4" opacity=".7"/><circle cx="250" cy="40" r="1.6" opacity=".8"/>
+      <circle cx="278" cy="120" r="1.2" opacity=".5"/><circle cx="30" cy="180" r="1.3" opacity=".6"/>
+      <circle cx="60" cy="250" r="1.5" opacity=".7"/><circle cx="260" cy="230" r="1.4" opacity=".6"/>
+      <circle cx="120" cy="180" r="1.2" opacity=".5"/><circle cx="210" cy="300" r="1.6" opacity=".8"/>
+      <circle cx="40" cy="340" r="1.3" opacity=".6"/><circle cx="160" cy="360" r="1.4" opacity=".7"/>
+      <circle cx="282" cy="330" r="1.2" opacity=".5"/><circle cx="95" cy="130" r="1" opacity=".5"/>
+      <circle cx="175" cy="110" r="1.1" opacity=".6"/><circle cx="240" cy="180" r="1.3" opacity=".6"/>
+    </g>
+    <circle cx="66" cy="96" r="20" fill="#b48cff" opacity=".55"/>
+    <ellipse cx="66" cy="96" rx="36" ry="9" fill="none" stroke="#d7c6ff" stroke-width="2" opacity=".7" transform="rotate(-18 66 96)"/>
+    <path d="M238 42 L262 58 L172 164 L148 152 Z" fill="#ffffff" opacity=".8"/>
+    <path d="M150 128 L196 212 L104 212 Z" fill="rgba(55,226,255,.14)" stroke="#37e2ff" stroke-width="3"/>
+    <path d="M150 212 L92 344 L124 344 Z" fill="#ff4d6d" opacity=".85"/>
+    <path d="M150 212 L134 352 L166 352 Z" fill="#3ddc97" opacity=".85"/>
+    <path d="M150 212 L196 338 L226 326 Z" fill="#5b9dff" opacity=".85"/>`;
+  },
+
+  shadow: function(g){ return `
+    <defs><radialGradient id="${g}" cx="50%" cy="40%" r="75%">
+      <stop offset="0" stop-color="#43101f"/><stop offset="1" stop-color="#0a0409"/>
+    </radialGradient></defs>
+    <rect width="300" height="400" fill="url(#${g})"/>
+    <circle cx="150" cy="150" r="110" fill="none" stroke="#ff4d6d" stroke-opacity=".22" stroke-width="2"/>
+    <circle cx="150" cy="150" r="84" fill="none" stroke="#ff4d6d" stroke-opacity=".38" stroke-width="2"/>
+    <circle cx="150" cy="150" r="60" fill="none" stroke="#ff4d6d" stroke-opacity=".55" stroke-width="2"/>
+    <ellipse cx="150" cy="150" rx="30" ry="14" fill="#120510" stroke="#ff4d6d" stroke-width="3"/>
+    <circle cx="150" cy="150" r="6.5" fill="#ff4d6d"/>
+    <circle cx="150" cy="224" r="11" fill="#ffcf6e" opacity=".25"/>
+    <ellipse cx="150" cy="224" rx="5" ry="9" fill="#ffcf6e"/>
+    <rect x="144" y="234" width="12" height="15" rx="2" fill="#1a0b14"/>
+    <g fill="#050308" stroke="#ff4d6d" stroke-opacity=".3" stroke-width="1.5">
+      <circle cx="150" cy="272" r="15"/>
+      <path d="M150 287 C128 293 118 318 118 352 L182 352 C182 318 172 293 150 287 Z"/>
+    </g>
+    <rect y="352" width="300" height="1.5" fill="#ff4d6d" opacity=".3"/>`;
+  },
+
+  speed: function(g){ return `
+    <defs><linearGradient id="${g}" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#33110a"/><stop offset="1" stop-color="#0e0503"/>
+    </linearGradient></defs>
+    <rect width="300" height="400" fill="url(#${g})"/>
+    <circle cx="238" cy="86" r="52" fill="#ff7b2d" opacity=".9"/>
+    <circle cx="238" cy="86" r="70" fill="none" stroke="#ffb347" stroke-opacity=".4" stroke-width="3"/>
+    <g fill="#ff6b2d">
+      <path d="M300 150 L40 158 L300 168 Z" opacity=".5"/>
+      <path d="M300 196 L120 202 L300 210 Z" opacity=".42"/>
+      <path d="M300 60 L150 66 L300 74 Z" opacity=".32"/>
+      <path d="M300 244 L60 250 L300 258 Z" opacity=".28"/>
+    </g>
+    <path d="M18 400 L282 400 L170 236 L130 236 Z" fill="#141119"/>
+    <path d="M18 400 L282 400 L170 236 L130 236 Z" fill="none" stroke="#ffb347" stroke-width="2" opacity=".7"/>
+    <g fill="#ffb347" opacity=".8">
+      <rect x="147" y="268" width="6" height="14"/>
+      <rect x="146" y="330" width="10" height="22"/>
+    </g>
+    <ellipse cx="150" cy="304" rx="30" ry="7" fill="#ff5c39" opacity=".55"/>
+    <path d="M150 250 L186 306 L150 296 L114 306 Z" fill="#ffb347"/>
+    <path d="M150 250 L186 306 L150 296 L114 306 Z" fill="none" stroke="#ffffff" stroke-width="2" opacity=".85"/>
+    <path d="M150 260 L167 290 L133 290 Z" fill="#2b0d05" opacity=".75"/>`;
+  },
+
+  crest: function(g){ return `
+    <defs><linearGradient id="${g}" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0d1c44"/><stop offset="1" stop-color="#060b1f"/>
+    </linearGradient></defs>
+    <rect width="300" height="400" fill="url(#${g})"/>
+    <g fill="#ffd98a" opacity=".8">
+      <path d="M40 60 l4 10 10 4 -10 4 -4 10 -4 -10 -10 -4 10 -4 Z"/>
+      <path d="M256 84 l3 8 8 3 -8 3 -3 8 -3 -8 -8 -3 8 -3 Z"/>
+      <path d="M60 320 l3 8 8 3 -8 3 -3 8 -3 -8 -8 -3 8 -3 Z"/>
+      <path d="M246 300 l3 7 7 3 -7 3 -3 7 -3 -7 -7 -3 7 -3 Z"/>
+    </g>
+    <path d="M150 62 L238 94 V208 C238 282 202 332 150 356 C98 332 62 282 62 208 V94 Z" fill="#0e2a66" stroke="#ffd98a" stroke-width="4"/>
+    <path d="M150 84 L220 110 V206 C220 266 192 308 150 328 C108 308 80 266 80 206 V110 Z" fill="none" stroke="#5b9dff" stroke-width="2" opacity=".7"/>
+    <rect x="146" y="118" width="8" height="148" rx="3" fill="#e9edf5"/>
+    <path d="M146 118 L150 104 L154 118 Z" fill="#e9edf5"/>
+    <rect x="118" y="266" width="64" height="9" rx="4.5" fill="#ffd98a"/>
+    <circle cx="150" cy="289" r="10" fill="#ffd98a"/>
+    <circle cx="150" cy="289" r="4" fill="#0e2a66"/>
+    <g fill="#5b9dff" opacity=".9">
+      <circle cx="112" cy="150" r="3"/><circle cx="188" cy="150" r="3"/>
+      <circle cx="104" cy="190" r="3"/><circle cx="196" cy="190" r="3"/>
+    </g>`;
+  },
+
+  burst: function(g){ return `
+    <defs>
+      <linearGradient id="${g}" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#12331c"/><stop offset="1" stop-color="#081208"/>
+      </linearGradient>
+      <pattern id="dots-${g}" width="14" height="14" patternUnits="userSpaceOnUse">
+        <circle cx="4" cy="4" r="2.2" fill="#ff5c39" opacity=".35"/>
+      </pattern>
+    </defs>
+    <rect width="300" height="400" fill="url(#${g})"/>
+    <rect width="130" height="130" fill="url(#dots-${g})"/>
+    <rect x="170" y="270" width="130" height="130" fill="url(#dots-${g})"/>
+    <g transform="translate(150 218)">
+      <rect x="-74" y="-74" width="148" height="148" fill="#ff8a3d" transform="rotate(45)"/>
+      <rect x="-74" y="-74" width="148" height="148" fill="#ffd23e" transform="rotate(30)"/>
+      <rect x="-74" y="-74" width="148" height="148" fill="#ff5c39" transform="rotate(15)"/>
+      <circle r="46" fill="#ffd23e"/>
+      <circle r="46" fill="none" stroke="#ffffff" stroke-width="3" opacity=".85"/>
+      <circle r="30" fill="#ff5c39"/>
+      <text x="0" y="11" text-anchor="middle" font-size="28" font-weight="800" fill="#fff5d6" font-family="Verdana, 'Arial Black', sans-serif">F!</text>
+    </g>
+    <g stroke="#ffd23e" stroke-width="5" stroke-linecap="round" opacity=".7">
+      <line x1="24" y1="176" x2="84" y2="176"/><line x1="14" y1="210" x2="72" y2="210"/>
+      <line x1="30" y1="244" x2="80" y2="244"/>
+    </g>
+    <g stroke="#ff5c39" stroke-width="5" stroke-linecap="round" opacity=".7">
+      <line x1="216" y1="176" x2="276" y2="176"/><line x1="228" y1="210" x2="286" y2="210"/>
+      <line x1="220" y1="244" x2="270" y2="244"/>
+    </g>`;
+  },
+
+  comet: function(g){ return `
+    <defs><linearGradient id="${g}" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#051638"/><stop offset="1" stop-color="#010512"/>
+    </linearGradient></defs>
+    <rect width="300" height="400" fill="url(#${g})"/>
+    <g fill="#ffffff">
+      <circle cx="40" cy="70" r="1.5" opacity=".8"/><circle cx="120" cy="40" r="1.2" opacity=".6"/>
+      <circle cx="200" cy="80" r="1.4" opacity=".7"/><circle cx="262" cy="30" r="1.3" opacity=".6"/>
+      <circle cx="36" cy="180" r="1.3" opacity=".6"/><circle cx="24" cy="260" r="1.5" opacity=".7"/>
+      <circle cx="70" cy="320" r="1.2" opacity=".5"/><circle cx="150" cy="70" r="1.1" opacity=".5"/>
+      <circle cx="246" cy="150" r="1.4" opacity=".6"/><circle cx="284" cy="220" r="1.2" opacity=".5"/>
+    </g>
+    <path d="M118 158 L272 330 L238 348 L94 186 Z" fill="#2f6fed" opacity=".8"/>
+    <path d="M112 170 L230 312 L208 326 L92 196 Z" fill="#6ea8ff" opacity=".75"/>
+    <path d="M106 182 L196 292 L180 302 L86 210 Z" fill="#cfe1ff" opacity=".8"/>
+    <circle cx="92" cy="142" r="40" fill="#2f6fed"/>
+    <circle cx="92" cy="142" r="40" fill="none" stroke="#6ea8ff" stroke-width="3" opacity=".9"/>
+    <circle cx="84" cy="134" r="18" fill="#cfe1ff" opacity=".95"/>
+    <g stroke="#6ea8ff" stroke-linecap="round" opacity=".55" stroke-width="4">
+      <line x1="40" y1="336" x2="92" y2="336"/><line x1="26" y1="360" x2="72" y2="360"/>
+      <line x1="54" y1="384" x2="110" y2="384"/>
+    </g>`;
+  },
+
+  grid: function(g){ return `
+    <defs><linearGradient id="${g}" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#141a28"/><stop offset="1" stop-color="#05070d"/>
+    </linearGradient></defs>
+    <rect width="300" height="400" fill="url(#${g})"/>
+    <g stroke="#2ea6ff" stroke-opacity=".3" stroke-width="1.5">
+      <line x1="150" y1="240" x2="-40" y2="400"/><line x1="150" y1="240" x2="10" y2="400"/>
+      <line x1="150" y1="240" x2="80" y2="400"/><line x1="150" y1="240" x2="150" y2="400"/>
+      <line x1="150" y1="240" x2="220" y2="400"/><line x1="150" y1="240" x2="290" y2="400"/>
+      <line x1="150" y1="240" x2="340" y2="400"/>
+      <line x1="0" y1="268" x2="300" y2="268"/><line x1="0" y1="300" x2="300" y2="300"/>
+      <line x1="0" y1="340" x2="300" y2="340"/><line x1="0" y1="400" x2="300" y2="400"/>
+    </g>
+    <text x="150" y="64" text-anchor="middle" font-family="'Courier New', monospace" font-size="22" letter-spacing="6" fill="#ff9d3d" opacity=".9">R-77</text>
+    <circle cx="150" cy="92" r="3.5" fill="#ff9d3d"/>
+    <line x1="150" y1="96" x2="150" y2="128" stroke="#ff9d3d" stroke-width="2"/>
+    <rect x="106" y="128" width="88" height="76" rx="14" fill="#1d2534" stroke="#ff9d3d" stroke-width="3"/>
+    <rect x="122" y="154" width="22" height="12" rx="5" fill="#ff9d3d"/>
+    <rect x="156" y="154" width="22" height="12" rx="5" fill="#ff9d3d"/>
+    <path d="M132 186 h36" stroke="#3a4759" stroke-width="4" stroke-linecap="round"/>
+    <rect x="86" y="208" width="128" height="30" rx="12" fill="#141c2a" stroke="#2ea6ff" stroke-width="2"/>
+    <rect x="60" y="214" width="22" height="18" rx="6" fill="#1d2534" stroke="#2ea6ff" stroke-width="2"/>
+    <rect x="218" y="214" width="22" height="18" rx="6" fill="#1d2534" stroke="#2ea6ff" stroke-width="2"/>`;
+  },
+
+  forest: function(g){ return `
+    <defs><linearGradient id="${g}" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0c3020"/><stop offset="1" stop-color="#04120c"/>
+    </linearGradient></defs>
+    <rect width="300" height="400" fill="url(#${g})"/>
+    <circle cx="226" cy="76" r="26" fill="#e6f7ec" opacity=".9"/>
+    <circle cx="226" cy="76" r="38" fill="none" stroke="#e6f7ec" stroke-opacity=".25" stroke-width="2"/>
+    <g fill="#123f2a">
+      <rect x="40" y="120" width="14" height="180" rx="4"/>
+      <rect x="238" y="140" width="12" height="160" rx="4"/>
+    </g>
+    <g fill="#2f8f5b">
+      <ellipse cx="70" cy="110" rx="44" ry="18" transform="rotate(-28 70 110)"/>
+      <ellipse cx="120" cy="150" rx="40" ry="16" transform="rotate(18 120 150)"/>
+      <ellipse cx="230" cy="130" rx="42" ry="17" transform="rotate(24 230 130)"/>
+      <ellipse cx="180" cy="90" rx="36" ry="14" transform="rotate(-14 180 90)"/>
+    </g>
+    <g fill="#3fae72" opacity=".9">
+      <ellipse cx="96" cy="176" rx="36" ry="14" transform="rotate(-10 96 176)"/>
+      <ellipse cx="210" cy="190" rx="34" ry="13" transform="rotate(12 210 190)"/>
+    </g>
+    <path d="M0 320 Q75 280 150 316 T300 308 L300 400 L0 400 Z" fill="#1d6b42"/>
+    <path d="M0 352 Q90 320 180 350 T300 344 L300 400 L0 400 Z" fill="#123f2a"/>
+    <g fill="#ffe97a">
+      <circle cx="90" cy="250" r="3.4" opacity=".95"/><circle cx="150" cy="270" r="2.6" opacity=".7"/>
+      <circle cx="210" cy="242" r="3.2" opacity=".9"/><circle cx="60" cy="300" r="2.4" opacity=".6"/>
+      <circle cx="250" cy="286" r="2.8" opacity=".8"/>
+    </g>`;
+  },
+
+  cards: function(g){ return `
+    <defs><radialGradient id="${g}" cx="50%" cy="42%" r="75%">
+      <stop offset="0" stop-color="#2c1547"/><stop offset="1" stop-color="#0d0518"/>
+    </radialGradient></defs>
+    <rect width="300" height="400" fill="url(#${g})"/>
+    <circle cx="150" cy="190" r="105" fill="#8a6bd1" opacity=".12"/>
+    <g fill="#ffd98a" opacity=".85">
+      <path d="M52 70 l3 8 8 3 -8 3 -3 8 -3 -8 -8 -3 8 -3 Z"/>
+      <path d="M248 96 l2.5 7 7 2.5 -7 2.5 -2.5 7 -2.5 -7 -7 -2.5 7 -2.5 Z"/>
+      <path d="M240 320 l3 8 8 3 -8 3 -3 8 -3 -8 -8 -3 8 -3 Z"/>
+    </g>
+    <g transform="rotate(-14 132 184)">
+      <rect x="88" y="120" width="88" height="128" rx="10" fill="#231341" stroke="#8a6bd1" stroke-width="2.5"/>
+      <rect x="96" y="128" width="72" height="112" rx="7" fill="none" stroke="#8a6bd1" stroke-width="1.5" opacity=".6"/>
+      <line x1="96" y1="128" x2="168" y2="240" stroke="#8a6bd1" stroke-width="1.2" opacity=".45"/>
+      <line x1="168" y1="128" x2="96" y2="240" stroke="#8a6bd1" stroke-width="1.2" opacity=".45"/>
+      <rect x="121" y="173" width="22" height="22" fill="none" stroke="#b49be0" stroke-width="2" transform="rotate(45 132 184)"/>
+    </g>
+    <g>
+      <rect x="106" y="112" width="88" height="128" rx="10" fill="#2b1a52" stroke="#a48be0" stroke-width="2.5"/>
+      <rect x="114" y="120" width="72" height="112" rx="7" fill="none" stroke="#a48be0" stroke-width="1.5" opacity=".6"/>
+      <line x1="114" y1="120" x2="186" y2="232" stroke="#a48be0" stroke-width="1.2" opacity=".45"/>
+      <line x1="186" y1="120" x2="114" y2="232" stroke="#a48be0" stroke-width="1.2" opacity=".45"/>
+      <rect x="139" y="165" width="22" height="22" fill="none" stroke="#cabcf0" stroke-width="2" transform="rotate(45 150 176)"/>
+    </g>
+    <g transform="rotate(14 168 184)">
+      <rect x="124" y="120" width="88" height="128" rx="10" fill="#f7f1e3" stroke="#c9b6ec" stroke-width="2.5"/>
+      <rect x="131" y="127" width="74" height="114" rx="7" fill="none" stroke="#b49be0" stroke-width="1.5"/>
+      <rect x="156" y="172" width="24" height="24" fill="#8a6bd1" transform="rotate(45 168 184)"/>
+      <rect x="140" y="138" width="10" height="10" fill="#5b3f9e" transform="rotate(45 145 143)"/>
+      <rect x="186" y="204" width="10" height="10" fill="#5b3f9e" transform="rotate(45 191 209)"/>
+    </g>`;
+  },
+
+  pixel: function(g){ return `
+    <defs><linearGradient id="${g}" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#10263e"/><stop offset="1" stop-color="#0a1420"/>
+    </linearGradient></defs>
+    <rect width="300" height="400" fill="url(#${g})"/>
+    <g fill="#ffd23e">
+      <rect x="224" y="52" width="20" height="20"/><rect x="244" y="52" width="20" height="20"/>
+      <rect x="204" y="72" width="20" height="20"/><rect x="224" y="72" width="20" height="20"/>
+      <rect x="244" y="72" width="20" height="20"/><rect x="264" y="72" width="20" height="20"/>
+      <rect x="204" y="92" width="20" height="20"/><rect x="224" y="92" width="20" height="20"/>
+      <rect x="244" y="92" width="20" height="20"/><rect x="264" y="92" width="20" height="20"/>
+      <rect x="224" y="112" width="20" height="20"/><rect x="244" y="112" width="20" height="20"/>
+    </g>
+    <g fill="#2ea6ff" opacity=".5">
+      <rect x="40" y="90" width="60" height="14"/><rect x="56" y="76" width="40" height="14"/>
+    </g>
+    <g fill="#8a5a33">
+      <rect x="28" y="216" width="92" height="16"/>
+      <rect x="28" y="232" width="92" height="7" fill="#5e3d22"/>
+      <rect x="176" y="258" width="96" height="16"/>
+      <rect x="176" y="274" width="96" height="7" fill="#5e3d22"/>
+    </g>
+    <g fill="#ffd23e">
+      <rect x="56" y="192" width="11" height="11"/><rect x="76" y="192" width="11" height="11"/>
+      <rect x="212" y="234" width="11" height="11"/>
+    </g>
+    <g>
+      <rect x="139" y="310" width="22" height="9" fill="#2f8f5b"/>
+      <rect x="141" y="319" width="18" height="9" fill="#f0c8a0"/>
+      <rect x="137" y="328" width="26" height="17" fill="#5e8c4a"/>
+      <rect x="128" y="330" width="9" height="8" fill="#5e8c4a"/>
+      <rect x="163" y="330" width="9" height="8" fill="#5e8c4a"/>
+      <rect x="139" y="345" width="9" height="15" fill="#35502b"/>
+      <rect x="152" y="345" width="9" height="15" fill="#35502b"/>
+    </g>
+    <rect x="0" y="360" width="300" height="40" fill="#1d6b42"/>
+    <rect x="0" y="360" width="300" height="7" fill="#3fae72"/>
+    <g fill="#123f2a">
+      <rect x="22" y="370" width="14" height="14"/><rect x="84" y="378" width="14" height="14"/>
+      <rect x="140" y="372" width="14" height="14"/><rect x="204" y="378" width="14" height="14"/>
+      <rect x="258" y="370" width="14" height="14"/>
+    </g>`;
+  }
+};
+
+function coverSVG(game){
+  var inner = ART[game.art]("grad-" + game.id);
+  return '<svg viewBox="0 0 300 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">'
+    + inner
+    + '<rect width="300" height="400" fill="url(#fx-scan)"/>'
+    + '<rect width="300" height="400" fill="url(#fx-vig)"/>'
+    + '</svg>';
+}
+
+/* ============ Ícones e utilitários ============ */
+var ICON_HEART = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>';
+
+function norm(s){
+  return s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+}
+
+function starsHTML(n){
+  var full = Math.round(n);
+  var out = "";
+  for(var i = 0; i < 5; i++){
+    out += i < full ? "★" : '<span class="dim">★</span>';
+  }
+  return out;
+}
+
+/* ============ Estado ============ */
+var favs = new Set();
+try{
+  var saved = JSON.parse(store.getItem(KEY) || "[]");
+  if(Array.isArray(saved)){
+    saved.forEach(function(id){ if(GAMES.some(function(g){ return g.id === id; })) favs.add(id); });
+  }
+}catch(e){}
+
+var state = { q: "", consola: "todos", soFavoritos: false };
+var lastFocus = null;
+
+/* ============ Elementos ============ */
+var grid = document.getElementById("grid");
+var chipsEl = document.getElementById("chips");
+var searchInput = document.getElementById("q");
+var backdrop = document.getElementById("backdrop");
+var emptyEl = document.getElementById("empty");
+
+/* ============ Filtragem ============ */
+function filtered(){
+  var q = norm(state.q.trim());
+  return GAMES.filter(function(g){
+    if(state.consola !== "todos" && g.consola !== state.consola) return false;
+    if(state.soFavoritos && !favs.has(g.id)) return false;
+    if(q && norm(g.titulo).indexOf(q) === -1) return false;
+    return true;
+  });
+}
+
+/* ============ Cartões ============ */
+function cardHTML(g){
+  var c = CONSOLES[g.consola];
+  var isF = favs.has(g.id);
+  return '<article class="card" tabindex="0" role="button" data-open="' + g.id + '" aria-label="Ver detalhes de ' + g.titulo + '">'
+    + '<div class="cover">'
+    + coverSVG(g)
+    + '<button type="button" class="heart' + (isF ? " on" : "") + '" data-heart="' + g.id + '" aria-pressed="' + isF + '" aria-label="' + (isF ? "Remover " : "Adicionar ") + g.titulo + (isF ? " dos favoritos" : " aos favoritos") + '">' + ICON_HEART + '</button>'
+    + '<span class="badge" style="--c:' + c.color + '"><i></i>' + c.short + '</span>'
+    + '</div>'
+    + '<div class="card-info">'
+    + '<h3>' + g.titulo + '</h3>'
+    + '<div class="card-meta"><span>' + g.genero + '</span><span class="sep"></span><span>' + g.ano + '</span></div>'
+    + '<div class="card-foot"><span class="stars">' + starsHTML(g.nota) + '</span><span class="nota">' + g.nota.toFixed(1) + '</span></div>'
+    + '</div></article>';
+}
+
+/* ============ Filtros (chips) ============ */
+function buildChips(){
+  var ordem = ["SNES", "PlayStation", "Mega Drive", "GBA"];
+  var h = '<button type="button" class="chip c-todas' + (state.consola === "todos" ? " active" : "") + '" data-consola="todos">Todas</button>';
+  ordem.forEach(function(k){
+    var n = GAMES.filter(function(x){ return x.consola === k; }).length;
+    h += '<button type="button" class="chip' + (state.consola === k ? " active" : "") + '" data-consola="' + k + '">' + k + ' <span class="cnt">' + n + '</span></button>';
+  });
+  h += '<button type="button" class="chip c-fav' + (state.soFavoritos ? " active" : "") + '" data-fav="1">' + ICON_HEART + ' <span>Favoritos <span class="cnt">' + favs.size + '</span></span></button>';
+  chipsEl.innerHTML = h;
+}
+
+/* ============ Indicadores de quantidade ============ */
+function updateStats(shown){
+  document.getElementById("stat-count").innerHTML =
+    'A mostrar <b>' + shown + '</b> de <b>' + GAMES.length + '</b> jogos';
+  document.getElementById("stat-favs").innerHTML =
+    ICON_HEART + '<span><b>' + favs.size + '</b>&nbsp;' + (favs.size === 1 ? "favorito" : "favoritos") + '</span>';
+}
+
+/* ============ Renderização ============ */
+function render(){
+  buildChips();
+  var list = filtered();
+  grid.innerHTML = list.map(cardHTML).join("");
+
+  if(list.length === 0){
+    var t, d;
+    if(state.soFavoritos && favs.size === 0){
+      t = "Ainda não tens favoritos";
+      d = "Toca no coração de qualquer jogo para o guardares aqui. Fica guardado apenas neste dispositivo.";
+    }else if(state.q.trim()){
+      t = "Nenhum jogo encontrado";
+      d = 'Não há jogos cujo nome inclua «' + state.q.trim() + '». Tenta outro termo ou limpa os filtros.';
+    }else{
+      t = "Nada por aqui";
+      d = "Ajusta os filtros para ver mais jogos do catálogo.";
+    }
+    document.getElementById("empty-title").textContent = t;
+    document.getElementById("empty-text").textContent = d;
+    emptyEl.hidden = false;
+    grid.hidden = true;
+  }else{
+    emptyEl.hidden = true;
+    grid.hidden = false;
+  }
+  updateStats(list.length);
+}
+
+/* ============ Favoritos ============ */
+function toggleFav(id, btn){
+  var isF = !favs.has(id);
+  if(isF){ favs.add(id); } else { favs.delete(id); }
+  try{ store.setItem(KEY, JSON.stringify(Array.from(favs))); }catch(e){}
+
+  document.querySelectorAll('[data-heart="' + id + '"]').forEach(function(b){
+    b.classList.toggle("on", isF);
+    b.setAttribute("aria-pressed", String(isF));
+    var lab = b.querySelector(".fav-label");
+    if(lab) lab.textContent = isF ? "Remover dos favoritos" : "Guardar nos favoritos";
+  });
+
+  if(btn){
+    btn.classList.add("pop");
+    setTimeout(function(){ btn.classList.remove("pop"); }, 420);
+  }
+  updateStats(filtered().length);
+  buildChips();
+  toast(isF ? "Adicionado aos favoritos" : "Removido dos favoritos");
+  if(state.soFavoritos){ setTimeout(render, 340); }
+}
+
+/* ============ Toast ============ */
+var toastTimer = null;
+function toast(msg){
+  var t = document.getElementById("toast");
+  document.getElementById("toast-msg").textContent = msg;
+  t.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(function(){ t.classList.remove("show"); }, 2200);
+}
+
+/* ============ Modal de detalhes ============ */
+function infoHTML(g){
+  var c = CONSOLES[g.consola];
+  var isF = favs.has(g.id);
+  function mdt(label, val){
+    return '<div><dt>' + label + '</dt><dd>' + val + '</dd></div>';
+  }
+  return '<div class="m-badges">'
+    + '<span class="badge-lg" style="--c:' + c.color + '"><i></i>' + c.label + '</span>'
+    + '<span class="badge-lg neutral">' + g.ano + '</span>'
+    + '<span class="badge-lg neutral">' + g.genero + '</span>'
+    + '</div>'
+    + '<h2 id="m-title">' + g.titulo + '</h2>'
+    + '<div class="m-rating"><span class="stars">' + starsHTML(g.nota) + '</span><span class="nota">' + g.nota.toFixed(1) + ' / 5</span></div>'
+    + '<p class="m-desc">' + g.descricao + '</p>'
+    + '<dl class="m-meta">'
+    + mdt("Ano", g.ano)
+    + mdt("Consola", c.label)
+    + mdt("Género", g.genero)
+    + mdt("Jogadores", g.jogadores)
+    + mdt("Duração", g.duracao)
+    + mdt("Estúdio", g.estudio)
+    + '</dl>'
+    + '<button type="button" class="fav-btn' + (isF ? " on" : "") + '" data-heart="' + g.id + '" aria-pressed="' + isF + '">'
+    + ICON_HEART + '<span class="fav-label">' + (isF ? "Remover dos favoritos" : "Guardar nos favoritos") + '</span></button>'
+    + '<p class="m-note">Jogo, estúdio e características totalmente fictícios, criados para esta demonstração.</p>';
+}
+
+function openModal(id){
+  var g = null;
+  for(var i = 0; i < GAMES.length; i++){ if(GAMES[i].id === id){ g = GAMES[i]; break; } }
+  if(!g) return;
+  lastFocus = document.activeElement;
+  document.getElementById("m-art").innerHTML = coverSVG(g);
+  document.getElementById("m-info").innerHTML = infoHTML(g);
+  backdrop.classList.add("open");
+  backdrop.setAttribute("aria-hidden", "false");
+  document.body.classList.add("no-scroll");
+  document.getElementById("m-close").focus();
+}
+
+function closeModal(){
+  backdrop.classList.remove("open");
+  backdrop.setAttribute("aria-hidden", "true");
+  document.body.classList.remove("no-scroll");
+  if(lastFocus && typeof lastFocus.focus === "function"){ lastFocus.focus(); }
+  lastFocus = null;
+}
+
+/* ============ Eventos ============ */
+grid.addEventListener("click", function(e){
+  var h = e.target.closest("[data-heart]");
+  if(h){
+    e.stopPropagation();
+    toggleFav(h.getAttribute("data-heart"), h);
+    return;
+  }
+  var card = e.target.closest("[data-open]");
+  if(card){ openModal(card.getAttribute("data-open")); }
+});
+
+grid.addEventListener("keydown", function(e){
+  if((e.key === "Enter" || e.key === " ") && e.target.matches("[data-open]")){
+    e.preventDefault();
+    openModal(e.target.getAttribute("data-open"));
+  }
+});
+
+chipsEl.addEventListener("click", function(e){
+  var b = e.target.closest(".chip");
+  if(!b) return;
+  if(b.hasAttribute("data-fav")){
+    state.soFavoritos = !state.soFavoritos;
+  }else{
+    state.consola = b.getAttribute("data-consola");
+  }
+  render();
+});
+
+searchInput.addEventListener("input", function(){
+  state.q = searchInput.value;
+  render();
+});
+
+document.getElementById("btn-clear").addEventListener("click", function(){
+  state.q = "";
+  state.consola = "todos";
+  state.soFavoritos = false;
+  searchInput.value = "";
+  render();
+  searchInput.focus();
+});
+
+document.getElementById("m-info").addEventListener("click", function(e){
+  var h = e.target.closest("[data-heart]");
+  if(h){ toggleFav(h.getAttribute("data-heart"), h); }
+});
+
+document.getElementById("m-close").addEventListener("click", closeModal);
+backdrop.addEventListener("click", function(e){
+  if(e.target === backdrop){ closeModal(); }
+});
+
+document.addEventListener("keydown", function(e){
+  if(e.key === "Escape" && backdrop.classList.contains("open")){
+    closeModal();
+  }else if(e.key === "/" && !/^(INPUT|TEXTAREA)$/.test(document.activeElement.tagName)){
+    e.preventDefault();
+    searchInput.focus();
+  }
+});
+
+/* ============ Arranque ============ */
+render();
+</script>
+</body>
+</html>
